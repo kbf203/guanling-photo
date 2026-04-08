@@ -65,6 +65,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ac986b25-7b82-44dc-ac01-c493e8b1c9cd"
+      }
     }
   }
 }
