@@ -13,6 +13,7 @@ LogBox.ignoreLogs([
 export default function RootLayout() {
   return (
     <Provider>
+      <StatusBar style="light" />
       <Stack
         screenOptions={{
           animation: 'slide_from_right',
@@ -21,6 +22,7 @@ export default function RootLayout() {
           headerShown: false
         }}
       >
+        <Stack.Screen name="onboarding" options={{ title: "" }} />
         <Stack.Screen name="(tabs)" options={{ title: "" }} />
         <Stack.Screen name="preview" options={{ title: "照片预览" }} />
       </Stack>

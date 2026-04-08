@@ -7,12 +7,11 @@ import {
   ScrollView,
   Switch,
   Alert,
-  Linking,
+  Image,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FontAwesome6 } from '@expo/vector-icons';
 import { Screen } from '@/components/Screen';
-
 interface SettingItem {
   id: string;
   title: string;
@@ -252,15 +251,19 @@ export default function SettingsScreen() {
         </View>
       </ScrollView>
       
-      {/* 版权信息 */}
-      <View style={styles.footer}>
-        <Text style={styles.footerTitle}>摄影AI助手</Text>
-        <Text style={styles.footerText}>
-          基于AI大模型的智能摄影解决方案
-        </Text>
-        <Text style={styles.footerText}>
-          赋能每一次创作
-        </Text>
+      {/* 品牌信息 */}
+      <View style={styles.brandSection}>
+        <View style={styles.brandContent}>
+          <Image
+            source={require('@/assets/guan_ling_silhouette.png')}
+            style={styles.brandLogo}
+            resizeMode="contain"
+          />
+          <View style={styles.brandTextContainer}>
+            <Text style={styles.brandTitle}>GUAN LING</Text>
+            <Text style={styles.brandSubtitle}>摄影AI助手</Text>
+          </View>
+        </View>
         <Text style={styles.copyright}>
           All Rights Reserved
         </Text>
@@ -360,6 +363,39 @@ const styles = StyleSheet.create({
   versionText: {
     fontSize: 14,
     color: 'var(--muted)',
+  },
+  brandSection: {
+    marginTop: 40,
+    paddingHorizontal: 20,
+    paddingBottom: 30,
+    alignItems: 'center',
+  },
+  brandContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'var(--surface)',
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderRadius: 16,
+    gap: 12,
+  },
+  brandLogo: {
+    width: 50,
+    height: 50,
+  },
+  brandTextContainer: {
+    flex: 1,
+  },
+  brandTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#7dd3fc', // 浅蓝色调匹配GUAN LING的发色
+    letterSpacing: 2,
+  },
+  brandSubtitle: {
+    fontSize: 13,
+    color: 'var(--muted)',
+    marginTop: 2,
   },
   footer: {
     paddingTop: 30,
